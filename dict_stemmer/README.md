@@ -13,7 +13,7 @@
 
 ### Запуск
 
-Откройте `dict_stemmer.py` и замените имя файла на свое, запустите скрипт
+Откройте `dict_stemmer.py` и замените имя файла на свое, убедитесь, что в рабочей папке лежат файлы `ns_dict_keys.txt`, `adj_dict_keys.txt`, `vs_dict_keys.txt`. Запустите скрипт:
 
 ```bash
 pip install pandas
