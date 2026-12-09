@@ -67,21 +67,29 @@ def process_data(word_upos_df, endings_dir="."):
     return output_dictionary
 
 if __name__ == "__main__":
-    csv_path = Path("timchenko_with_upos.csv")
+    # путь к вашему CSV-файлу со словами и частями речи
+    csv_path = Path("your_file.csv") 
+    
+    # папка, где лежат файлы с окончаниями (ns_dict_keys.txt и т.д.)
+    endings_dir = "." 
+    
+    output_path = Path("dict_stems.json")
 
     if csv_path.exists():
         tagged_data = pd.read_csv(csv_path)
-        print(f"Файл загружен.")
+        print(f"Файл загружен: {csv_path}")
     else:
         print(f"Файл не найден: {csv_path.absolute()}")
-        print("Доступные CSV файлы:", list(Path(".").glob("*.csv")))
+        print("Доступные файлы:", list(Path(".").glob("*.csv")))
         tagged_data = None
     
-    result = process_data(
-        word_upos_df=tagged_data,
-        endings_dir="."
-    )
-    
-    with open("dict_stems.json", "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
+    if tagged_data is not None:
+        result = process_data(
+            word_upos_df=tagged_data,
+            endings_dir=endings_dir
+        )
+        
+        with open(output_path, "w", encoding="utf-8") as f:
+            json.dump(result, f, ensure_ascii=False, indent=2)
+        print(f"Результат сохранен в {output_path}")
     
