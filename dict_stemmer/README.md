@@ -13,6 +13,9 @@
 
 ### Запуск
 
+Откройте `dict_stemmer.py` и замените имя файла на свое, запустите скрипт
+
 ```bash
 pip install pandas
 python dict_stemmer.py
+
